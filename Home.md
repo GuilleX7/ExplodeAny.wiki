@@ -1,1 +1,1 @@
-Welcome to the ExplodeAny wiki!
+Welcome to the ExplodeAny wiki! This project aims to be a reliable source of information for the plugin, providing resources like a list of all available permissions, commands and featuring a complete tutorial.
