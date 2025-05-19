@@ -67,28 +67,28 @@ Some messages have placeholders that can be replaced with dynamic values. The pl
 
 ```yaml
 Locale:
-    NotAllowed: "You are not allowed to perform this action!"
-    Usage: "Usage: %DESCRIPTION%"
-    OnlyPlayerAllowed: "Only players can perform this action!"
-    PlayerDoesntExist: "Player %NAME% doesn't exist in the server!"
-    PlayerIsOffline: "Player %NAME% must be online to perform that"
-    EnterChecktoolMode: "You can now right-click a block with %PRETTY_ITEM% to display block durability"
-    LeaveChecktoolMode: "You can no longer check for a block durability"
-    ChecktoolToggledOn: Checktool mode toggled on for player %NAME%
-    ChecktoolToggledOff: Checktool mode toggled off for player %NAME%
-    ChecktoolUse: "Block health: %DURABILITY_PERCENTAGE%% (%PRETTY_MATERIAL%)"
-    ChecktoolUseBossBar: "%PRETTY_MATERIAL%: %DURABILITY_PERCENTAGE%%"
-    ChecktoolSet: "Checktool successfully set to %PRETTY_ITEM%!"
-    ChecktoolNotPersisted: "Checktool item was set to %PRETTY_ITEM%, but it couldn't be persisted"
-    ChecktoolGiven: "A checktool (%PRETTY_ITEM%) was given to player %NAME%"
-    ChecktoolReset: "Checktool successfully reset to bare hand (Air)"
-    ChecktoolNotHandled: "%PRETTY_MATERIAL% is not handled by the current configuration"
-    ChecktoolInfo: "Current checktool item: %PRETTY_ITEM%"
-    ChecktoolAlwaysEnabled: "Checktool can't be toggled off because it's always enabled"
-    DisabledInThisWorld: "This functionality is disabled in this world"
-    Reloaded: "Reloaded successfully!"
-    DebugEnabled: "Debug mode has been enabled"
-    DebugDisabled: "Debug mode has been disabled"
+  NotAllowed: "You are not allowed to perform this action!"
+  Usage: "Usage: %DESCRIPTION%"
+  OnlyPlayerAllowed: "Only players can perform this action!"
+  PlayerDoesntExist: "Player %NAME% doesn't exist in the server!"
+  PlayerIsOffline: "Player %NAME% must be online to perform that"
+  EnterChecktoolMode: "You can now right-click a block with %PRETTY_ITEM% to display block durability"
+  LeaveChecktoolMode: "You can no longer check for a block durability"
+  ChecktoolToggledOn: Checktool mode toggled on for player %NAME%
+  ChecktoolToggledOff: Checktool mode toggled off for player %NAME%
+  ChecktoolUse: "Block health: %DURABILITY_PERCENTAGE%% (%PRETTY_MATERIAL%)"
+  ChecktoolUseBossBar: "%PRETTY_MATERIAL%: %DURABILITY_PERCENTAGE%%"
+  ChecktoolSet: "Checktool successfully set to %PRETTY_ITEM%!"
+  ChecktoolNotPersisted: "Checktool item was set to %PRETTY_ITEM%, but it couldn't be persisted"
+  ChecktoolGiven: "A checktool (%PRETTY_ITEM%) was given to player %NAME%"
+  ChecktoolReset: "Checktool successfully reset to bare hand (Air)"
+  ChecktoolNotHandled: "%PRETTY_MATERIAL% is not handled by the current configuration"
+  ChecktoolInfo: "Current checktool item: %PRETTY_ITEM%"
+  ChecktoolAlwaysEnabled: "Checktool can't be toggled off because it's always enabled"
+  DisabledInThisWorld: "This functionality is disabled in this world"
+  Reloaded: "Reloaded successfully!"
+  DebugEnabled: "Debug mode has been enabled"
+  DebugDisabled: "Debug mode has been disabled"
 
 LocalePrefix: "[ExplodeAny] "
 ```
@@ -116,18 +116,18 @@ These properties are used to control the checktool item. The checktool item is a
 
 ```yaml
 Checktool:
-    AlwaysEnabled: false
-    EnabledByDefault: false
-    PreventActionWhenCheckingHandledBlocks: true
-    PreventActionWhenCheckingNonHandledBlocks: true
-    SilentWhenCheckingOnDisabledWorlds: false
-    SilentWhenCheckingWithoutPermissions: false
-    SilentWhenCheckingNonHandledBlocks: false
-    SilentWhenCheckingHandledBlocks: false
-    ShowBossBar: false
-    BossBarColor: PURPLE
-    BossBarStyle: SOLID
-    BossBarDuration: 1500ms
+  AlwaysEnabled: false
+  EnabledByDefault: false
+  PreventActionWhenCheckingHandledBlocks: true
+  PreventActionWhenCheckingNonHandledBlocks: true
+  SilentWhenCheckingOnDisabledWorlds: false
+  SilentWhenCheckingWithoutPermissions: false
+  SilentWhenCheckingNonHandledBlocks: false
+  SilentWhenCheckingHandledBlocks: false
+  ShowBossBar: false
+  BossBarColor: PURPLE
+  BossBarStyle: SOLID
+  BossBarDuration: 1500ms
 ```
 
 ## Disabled worlds
@@ -144,8 +144,8 @@ DisabledWorlds: []
 
 ```yaml
 DisabledWorlds:
-    - MyWorld
-    - MyWorld2
+  - MyWorld
+  - MyWorld2
 ```
 
 ## World hole protection
@@ -169,14 +169,14 @@ WorldHoleProtection: {}
 
 ```yaml
 WorldHoleProtection:
-    default:
-        Heights:
-            - -64 # Bedrock layer post-1.18
-        #   - 0   # Bedrock layer pre-1.18 (only one of these two is usually needed)
-    world_nether:
-        Heights:
-            - 127
-            - 0
+  default:
+    Heights:
+      - -64 # Bedrock layer post-1.18
+    #   - 0   # Bedrock layer pre-1.18 (only one of these two is usually needed)
+  world_nether:
+    Heights:
+      - 127
+      - 0
 ```
 
 # Explosion properties
@@ -187,20 +187,20 @@ An overview of a simple configuration can be seen below:
 
 ```yaml
 VanillaEntity:
-    TNT:
-        Properties:
-            ExplosionDamageBlocksUnderwater: true
-        Materials:
-            OBSIDIAN:
-                Damage: 50.0
+  TNT:
+    Properties:
+      ExplosionDamageBlocksUnderwater: true
+    Materials:
+      OBSIDIAN:
+        Damage: 50.0
 
 CustomEntity:
-    CGM_MISSILE: # This entity comes from a mod
-        Properties:
-            ExplosionRadius: 4.0
-        Materials:
-            OBSIDIAN:
-                Damage: 50.0
+  CGM_MISSILE: # This entity comes from a mod
+    Properties:
+      ExplosionRadius: 4.0
+    Materials:
+      OBSIDIAN:
+        Damage: 50.0
 ```
 
 As you can see, the configuration is divided into sections. Each section contains a list of entities, their properties and the materials that will be affected by their explosions. The properties are used to customize the behavior of the explosion itself, such as the explosion radius, damage underwater and other effects. The materials section contains a list of blocks that will be affected by the explosion, along with their properties, such as damage, drop chance for blocks, etc.
@@ -237,14 +237,14 @@ Given a section (represented by the placeholder `<SECTION>`) and an entity (repr
 
 ```yaml
 <SECTION>:
-    <ENTITY/GROUP>:
-        Properties:
-            <ENTITY-PROPERTY-1>: <VALUE>
-            <ENTITY-PROPERTY-2>: <VALUE>
-        Materials:
-            <MATERIAL/GROUP>:
-                <MATERIAL-PROPERTY-1>: <VALUE>
-                <MATERIAL-PROPERTY-2>: <VALUE>
+  <ENTITY/GROUP>:
+    Properties:
+      <ENTITY-PROPERTY-1>: <VALUE>
+      <ENTITY-PROPERTY-2>: <VALUE>
+    Materials:
+      <MATERIAL/GROUP>:
+        <MATERIAL-PROPERTY-1>: <VALUE>
+        <MATERIAL-PROPERTY-2>: <VALUE>
 ```
 
 Where `Properties` is a section that contains the properties of the entity (aka [Entity properties](#entity-properties)), and `Materials` is a section that contains the [materials](#materials) (or [group names](#groups)) that will be affected by the explosion. Each material can have its own properties when affected by a given entity (aka [Entity-material properties](#entity-material-properties)). We will cover these properties in the next sections.
@@ -253,19 +253,50 @@ For example, given the section `VanillaEntity` and the entity `TNT`, the configu
 
 ```yaml
 VanillaEntity:
-    TNT:
-        Properties:
-            <ENTITY-PROPERTY-1>: <VALUE>
-            <ENTITY-PROPERTY-2>: <VALUE>
-        Materials:
-            <MATERIAL/GROUP>:
-                <MATERIAL-PROPERTY-1>: <VALUE>
-                <MATERIAL-PROPERTY-2>: <VALUE>
+  TNT:
+    Properties:
+      <ENTITY-PROPERTY-1>: <VALUE>
+      <ENTITY-PROPERTY-2>: <VALUE>
+    Materials:
+      <MATERIAL/GROUP>:
+        <MATERIAL-PROPERTY-1>: <VALUE>
+        <MATERIAL-PROPERTY-2>: <VALUE>
 ```
 
 Groups can also be used in every place where entity and materials appear. They are a way to group multiple entities or materials together, avoiding repetition. To know more about groups, see [Groups](#groups).
 
 Entities and materials also accept wildcards. For example, `TNT*` will match all entities that start with `TNT`, such as `TNT`, `TNT_MINECART`, etc. Similarly, `*` will match all entities or materials. As with groups, they allow to avoid repetition. See [Name wildcards](#name-wildcards) for more information.
+
+When [entity properties](#entity-properties) are not set, there's an alternative structure that shortens the configuration, allowing to list materials directly under the entity name, as shown below:
+
+```yaml
+VanillaEntity:
+  TNT:
+    <MATERIAL/GROUP>:
+      <MATERIAL-PROPERTY-1>: <VALUE>
+      <MATERIAL-PROPERTY-2>: <VALUE>
+```
+
+Which, in turn, is equivalent to the following too:
+
+```yaml
+VanillaEntity:
+  TNT:
+    Materials:
+      <MATERIAL/GROUP>:
+      <MATERIAL-PROPERTY-1>: <VALUE>
+      <MATERIAL-PROPERTY-2>: <VALUE>
+```
+
+Note how any of `Properties` and `Materials` can be completely skipped, as they are optional. The following example is also valid:
+
+```yaml
+VanillaEntity:
+  TNT:
+    Properties:
+      <ENTITY-PROPERTY-1>: <VALUE>
+      <ENTITY-PROPERTY-2>: <VALUE>
+```
 
 ## Entity properties
 
@@ -296,92 +327,92 @@ Example of configuration (omitting particles and sound properties, which will be
 
 ```yaml
 <SECTION>:
-    <ENTITY/GROUP>:
-        Properties:
-            ExplosionRadius: 10.0
-            ExplosionFactor: 2.0
-            ReplaceOriginalExplosion: true
-            UnderwaterExplosionFactor: 1.5
-            ExplosionDamageBlocksUnderwater: true
-            ExplosionRemoveWaterloggedStateFromNearbyBlocks: true
-            ExplosionRemoveNearbyWaterloggedBlocks: true
-            ExplosionRemoveNearbyLiquids: true
-            PackDroppedItems: false
+  <ENTITY/GROUP>:
+    Properties:
+      ExplosionRadius: 10.0
+      ExplosionFactor: 2.0
+      ReplaceOriginalExplosion: true
+      UnderwaterExplosionFactor: 1.5
+      ExplosionDamageBlocksUnderwater: true
+      ExplosionRemoveWaterloggedStateFromNearbyBlocks: true
+      ExplosionRemoveNearbyWaterloggedBlocks: true
+      ExplosionRemoveNearbyLiquids: true
+      PackDroppedItems: false
 ```
 
 ### Particle properties
 
 The particle properties are used to customize the behavior of the particles that will spawn when the entity explodes. The properties are as follows:
 
-| Property   | Description                                                                                                                                                 | Values |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| `Name`     | Name of the particles to be spawned. Valid values are listed in [Particles](#particles)                                                                     |        |
-| `DeltaX`   | Width of the cube that will contain the particles, centered in the explosion                                                                                |        |
-| `DeltaY`   | Height of the cube that will contain the particles, centered in the explosion                                                                               |        |
-| `DeltaZ`   | Depth of the cube that will contain the particles, centered in the explosion                                                                                |        |
-| `Amount`   | Amount of particles to be spawned. Be careful, larger values could cause FPS drops.                                                                         |        |
-| `Speed`    | Speed of the particles to be spawned. Must be a positive value or zero.                                                                                     |        |
-| `Force`    | Allows the particles to be seen up to 256 blocks away.                                                                                                      |        |
-| `Red`      | Red component of the color of the particles. Only applicable when particle's name is `REDSTONE`. Maximum value is 255 (maximum unsigned number in a byte)   |        |
-| `Green`    | Green component of the color of the particles. Only applicable when particle's name is `REDSTONE`. Maximum value is 255 (maximum unsigned number in a byte) |        |
-| `Blue`     | Blue component of the color of the particles. Only applicable when particle's name is `REDSTONE`. Maximum value is 255 (maximum unsigned number in a byte)  |        |
-| `Size`     | Size of the particles. Must be a positive value. Only applicable when particle's name is `REDSTONE`.                                                        |        |
-| `Material` | Some particles, like `BLOCK_CRACK`, require a Material to be specified. They will take the appearance of the material specified here.                       |        |
+| Property   | Description                                                                                                                                                                                                                                   | Values                                               |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `Name`     | Name of the particles to be spawned.                                                                                                                                                                                                          | Valid values are listed in [Particles](#particles)   |
+| `DeltaX`   | Width of the cube that will contain the particles, centered in the explosion                                                                                                                                                                  | [Default]: 1.0<br>Must be a positive number or zero  |
+| `DeltaY`   | Height of the cube that will contain the particles, centered in the explosion                                                                                                                                                                 | [Default]: 1.0<br>Must be a positive number or zero  |
+| `DeltaZ`   | Depth of the cube that will contain the particles, centered in the explosion                                                                                                                                                                  | [Default]: 1.0<br>Must be a positive number or zero  |
+| `Amount`   | Amount of particles to be spawned. Be careful, larger values could cause FPS drops.                                                                                                                                                           | [Default]: 1000<br>Must be a positive number or zero |
+| `Speed`    | Speed of the particles to be spawned. Must be a positive value or zero.                                                                                                                                                                       | [Default]: 1.0<br>Must be a positive number or zero  |
+| `Force`    | Allows the particles to be seen up to 256 blocks away.                                                                                                                                                                                        | [Default]: false                                     |
+| `Red`      | Red component of the color of the particles. Only applicable when particle's name is `REDSTONE`. Maximum value is 255, which represents the maximum value for the color mix. Minimum is 0, which means the color is not present in the mix.   | [Default]: 0<br>Must be between 0 and 255            |
+| `Green`    | Green component of the color of the particles. Only applicable when particle's name is `REDSTONE`. Maximum value is 255, which represents the maximum value for the color mix. Minimum is 0, which means the color is not present in the mix. | [Default]: 0<br>Must be between 0 and 255            |
+| `Blue`     | Blue component of the color of the particles. Only applicable when particle's name is `REDSTONE`. Maximum value is 255, which represents the maximum value for the color mix. Minimum is 0, which means the color is not present in the mix.  | [Default]: 0<br>Must be between 0 and 255            |
+| `Size`     | Size of the particles. Only applicable when particle's name is `REDSTONE`.                                                                                                                                                                    | [Default]: 1<br>Must be a positive value.            |
+| `Material` | Some particles, like `BLOCK_CRACK`, require a Material to be specified. They will take the appearance of the material specified here.                                                                                                         | [Default]: 1<br>must be a positive number            |
 
 Example of properties:
 
 ```yaml
 <SECTION>:
-    <ENTITY/GROUP>:
-        Properties:
-            Particles:
-                Name: BLOCK_CRACK
-                DeltaX: 1.0
-                DeltaY: 1.0
-                DeltaZ: 1.0
-                Amount: 100
-                Speed: 0.5
-                Force: true
-                Material: STONE
+  <ENTITY/GROUP>:
+    Properties:
+      Particles:
+        Name: BLOCK_CRACK
+        DeltaX: 1.0
+        DeltaY: 1.0
+        DeltaZ: 1.0
+        Amount: 100
+        Speed: 0.5
+        Force: true
+        Material: STONE
 ```
 
 ```yaml
 <SECTION>:
-    <ENTITY/GROUP>:
-        Properties:
-            Particles:
-                Name: REDSTONE
-                DeltaX: 1.0
-                DeltaY: 1.0
-                DeltaZ: 1.0
-                Amount: 100
-                Speed: 0.5
-                Force: true
-                Red: 0
-                Green: 127
-                Blue: 255
+  <ENTITY/GROUP>:
+    Properties:
+      Particles:
+        Name: REDSTONE
+        DeltaX: 1.0
+        DeltaY: 1.0
+        DeltaZ: 1.0
+        Amount: 100
+        Speed: 0.5
+        Force: true
+        Red: 0
+        Green: 127
+        Blue: 255
 ```
 
 ### Sound properties
 
 The sound properties are used to customize the behavior of the sound that will be played when the entity explodes. The properties are as follows:
 
-| Property | Description                                                                                                                                                                                 | Values |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| `Name`   | Name of the sound to be played. Valid values are listed in [Sounds](#sounds)                                                                                                                |        |
-| `Volume` | Volume of the sound to be played. Must be a positive value. Values greater than 1.0 will not increase the loudness of the sound, but will allow the sound to be heared in a greater radius. |        |
-| `Pitch`  | Pitch of the sound. Must be between 0.5 and 2.0, and allows to specify the speed the sound is played at.                                                                                    |        |
+| Property | Description                                                             | Values                                                                                                                                                                        |
+| -------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Name`   | Name of the sound to be played.                                         | Valid values are listed in [Sounds](#sounds)                                                                                                                                  |
+| `Volume` | Volume of the sound to be played.                                       | [Default]: 1.0<br>Must be a positive value.<br>Values greater than 1.0 will not increase the loudness of the sound, but will allow the sound to be heard in a greater radius. |
+| `Pitch`  | Pitch of the sound, allows to specify the speed the sound is played at. | [Default]: 1.0<br>Must be between 0.5 and 2.0.                                                                                                                                |
 
 Example of properties:
 
 ```yaml
 <SECTION>:
-    <ENTITY>:
-        Properties:
-            Sound:
-                Name: ENTITY_GENERIC_EXPLODE
-                Volume: 1.0
-                Pitch: 1.0
+  <ENTITY>:
+    Properties:
+      Sound:
+        Name: ENTITY_GENERIC_EXPLODE
+        Volume: 1.0
+        Pitch: 1.0
 ```
 
 ## Entity-material properties
@@ -440,7 +471,7 @@ Groups can have any name, as long as it doesn't coincide with a valid material o
 
 It can happen that a group contains entities or materials that are also present individually in the same section. In this case, the plugin will merge all configurations depending on where the group is being used. The merging rules are as follows:
 
--   If the group is used in the `Entities` section, then materials will be merged as follows:
+- If the group is used in the `Entities` section, then materials will be merged as follows:
 
 1. If an entity appears in two or more groups, then materials
    will try to merge without overwriting each other. If the same material appears
@@ -449,7 +480,7 @@ It can happen that a group contains entities or materials that are also present 
    then rule 1 applies, and after that, the materials in the individual configuration will be merged,
    overwriting existing materials if necessary (individual configuration has greater priority than groups).
 
--   If the group is used in the `Materials` section, then entity-material configurations will be merged as follows:
+- If the group is used in the `Materials` section, then entity-material configurations will be merged as follows:
 
 1.  If a material appears in two or more groups, then the first occurrence of the entity-material configuration will be kept.
 2.  If a material appears in two or more groups but also as an individual
@@ -459,52 +490,52 @@ Examples of groups and their usage:
 
 ```yaml
 Groups:
-    myUnbreakableBlockGroup:
-        - OBSIDIAN
-        - CRYING_OBSIDIAN
-    myExplosiveEntityList:
-        - PRIMED_TNT
-        - CREEPER
+  myUnbreakableBlockGroup:
+    - OBSIDIAN
+    - CRYING_OBSIDIAN
+  myExplosiveEntityList:
+    - PRIMED_TNT
+    - CREEPER
 
 VanillaEntity:
-    myExplosiveEntityList:
+  myExplosiveEntityList:
+    Properties:
+      ExplosionDamageBlocksUnderwater: true
+    Materials:
+      myUnbreakableBlockGroup:
         Properties:
-            ExplosionDamageBlocksUnderwater: true
-        Materials:
-            myUnbreakableBlockGroup:
-                Properties:
-                    Damage: 50.0
-                    DropChance: 50.0
+          Damage: 50.0
+          DropChance: 50.0
 ```
 
 The above example is equivalent to the following configuration:
 
 ```yaml
 VanillaEntity:
-    PRIMED_TNT:
+  PRIMED_TNT:
+    Properties:
+      ExplosionDamageBlocksUnderwater: true
+    Materials:
+      OBSIDIAN:
         Properties:
-            ExplosionDamageBlocksUnderwater: true
-        Materials:
-            OBSIDIAN:
-                Properties:
-                    Damage: 50.0
-                    DropChance: 50.0
-            CRYING_OBSIDIAN:
-                Properties:
-                    Damage: 50.0
-                    DropChance: 50.0
-    CREEPER:
+          Damage: 50.0
+          DropChance: 50.0
+      CRYING_OBSIDIAN:
         Properties:
-            ExplosionDamageBlocksUnderwater: true
-        Materials:
-            OBSIDIAN:
-                Properties:
-                    Damage: 50.0
-                    DropChance: 50.0
-            CRYING_OBSIDIAN:
-                Properties:
-                    Damage: 50.0
-                    DropChance: 50.0
+          Damage: 50.0
+          DropChance: 50.0
+  CREEPER:
+    Properties:
+      ExplosionDamageBlocksUnderwater: true
+    Materials:
+      OBSIDIAN:
+        Properties:
+          Damage: 50.0
+          DropChance: 50.0
+      CRYING_OBSIDIAN:
+        Properties:
+          Damage: 50.0
+          DropChance: 50.0
 ```
 
 ## Name wildcards
@@ -515,14 +546,14 @@ To be able to use the wildcard, it is necessary to enclose the name in double qu
 
 ```yaml
 VanillaEntity:
-    TNT:
+  TNT:
+    Properties:
+      ExplosionDamageBlocksUnderwater: true
+    Materials:
+      "*_WOOL":
         Properties:
-            ExplosionDamageBlocksUnderwater: true
-        Materials:
-            "*_WOOL":
-                Properties:
-                    Damage: 50.0
-                    DropChance: 50.0
+          Damage: 50.0
+          DropChance: 50.0
 ```
 
 For example, consider the following examples:
@@ -557,10 +588,10 @@ Remember that 1 second is 20 ticks, so 1s = 20 ticks.
 
 Units can be combined by spaces, and do not need to be in any particular order. For example, the following formats are all valid:
 
--   `1h 30m` = 1 hour and 30 minutes
--   `1d 2h 3m 4s` = 1 day, 2 hours, 3 minutes and 4 seconds
--   `1w 2d 3h 4m 5s` = 1 week, 2 days, 3 hours, 4 minutes and 5 seconds
--   `1s 10` = 1 second and 10 ticks
+- `1h 30m` = 1 hour and 30 minutes
+- `1d 2h 3m 4s` = 1 day, 2 hours, 3 minutes and 4 seconds
+- `1w 2d 3h 4m 5s` = 1 week, 2 days, 3 hours, 4 minutes and 5 seconds
+- `1s 10` = 1 second and 10 ticks
 
 ## Materials
 
