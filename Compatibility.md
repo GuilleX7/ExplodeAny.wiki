@@ -1,4 +1,4 @@
-**ExplodeAny is compatible with Bukkit 1.7+, Folia 1.19+ and Java 8+.** However, older versions of Bukkit might not have support for the whole set of features. Here are some caveats:
+**ExplodeAny is compatible with Bukkit 1.8+, Folia 1.8+ and Java 8+.** However, older versions of Bukkit might not have support for the whole set of features. Here are some caveats:
 
 **Bukkit 1.16 or higher**
 - Congrats, you have full compatibility!
