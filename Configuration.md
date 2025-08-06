@@ -439,8 +439,7 @@ Outside of explosions, blocks (materials) also have properties that can be confi
 
 Materials:
     <MATERIAL/GROUP>:
-        Properties:
-            <PROPERTY>: <VALUE>
+        <PROPERTY>: <VALUE>
 ```
 
 The properties that can be configured are as follows:
@@ -503,9 +502,8 @@ VanillaEntity:
       ExplosionDamageBlocksUnderwater: true
     Materials:
       myUnbreakableBlockGroup:
-        Properties:
-          Damage: 50.0
-          DropChance: 50.0
+        Damage: 50.0
+        DropChance: 50.0
 ```
 
 The above example is equivalent to the following configuration:
@@ -517,25 +515,21 @@ VanillaEntity:
       ExplosionDamageBlocksUnderwater: true
     Materials:
       OBSIDIAN:
-        Properties:
-          Damage: 50.0
-          DropChance: 50.0
+        Damage: 50.0
+        DropChance: 50.0
       CRYING_OBSIDIAN:
-        Properties:
-          Damage: 50.0
-          DropChance: 50.0
+        Damage: 50.0
+        DropChance: 50.0
   CREEPER:
     Properties:
       ExplosionDamageBlocksUnderwater: true
     Materials:
       OBSIDIAN:
-        Properties:
-          Damage: 50.0
-          DropChance: 50.0
+        Damage: 50.0
+        DropChance: 50.0
       CRYING_OBSIDIAN:
-        Properties:
-          Damage: 50.0
-          DropChance: 50.0
+        Damage: 50.0
+        DropChance: 50.0
 ```
 
 ## Name wildcards
@@ -551,9 +545,8 @@ VanillaEntity:
       ExplosionDamageBlocksUnderwater: true
     Materials:
       "*_WOOL":
-        Properties:
-          Damage: 50.0
-          DropChance: 50.0
+        Damage: 50.0
+        DropChance: 50.0
 ```
 
 For example, consider the following examples:
