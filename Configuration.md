@@ -302,32 +302,32 @@ VanillaEntity:
 
 The properties of the entity are used to customize the behavior of the explosion itself. All entities have the same set of properties available:
 
-| Property                                                    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Values                                          |
-| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `ExplosionRadius`                                           | The explosion radius of the entity. It is important to note that setting this property **will not replace** the original radius of the explosion by default. Instead, if just tells ExplodeAny to ignore the original radius of the explosion and, instead, use this radius for all its computations.<br> For example, a TNT has a standard explosion radius of 4. If TNT is configured to damage obsidian blocks, ExplodeAny will scan obsidian blocks in the range of 4 blocks within the center of the explosion. However, if this property is set to 10, ExplodeAny will ignore the original radius and scan obsidian blocks to damage in a radius of 10 blocks.<br> Leaving this property unset (or setting it to 0, equivalently) tells ExplodeAny to use the original explosion radius. This property is mandatory for `CustomEntity` entities, as they are unknown entities to the plugin and the user needs to provide a radius | [Minimum]: 0.0<br>[Default] 0.0                 |
-| `ExplosionFactor`                                           | A multiplicative factor applied to the explosion radius. This property is used to magnify or reduce the explosion radius of the entity. For example, if this property is set to 2.0, the explosion radius will be doubled. If it is set to 0.5, the explosion radius will be halved.<br> Leaving this property unset (or setting it to 1.0, equivalently) tells ExplodeAny to use the original explosion radius.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | [Minimum]: 0.0<br>[Default] 1.0                 |
-| `ReplaceOriginalExplosion`                                  | As stated in `ExplosionRadius`, the original explosion radius si not overridden by default. However, if this property is enabled, the original explosion will be cancelled and, instead, a new explosion with a radius of `ExplosionRadius` (multiplied by `ExplosionFactor`) will be created in place. This allows to also magnify or reduce the explosion damage of the original explosion to blocks that ExplodeAny do not handle.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | [Default] false                                 |
-| `UnderwaterExplosionFactor`                                 | A multiplicative factor applied to the explosion radius when it takes place underwater. This property is used to magnify or reduce the explosion radius of the entity when it takes place underwater. For example, if this property is set to 2.0, the explosion radius will be doubled. If it is set to 0.5, the explosion radius will be halved.<br> Leaving this property unset (or setting it to 1.0, equivalently) tells ExplodeAny to use the original explosion radius.                                                                                                                                                                                                                                                                                                                                                                                                                                                           | [Minimum]: 0.0<br>[Default] 1.0                 |
-| `ExplosionDamageBlocksUnderwater`                           | By default, explosions that occur underwater (or underlava, equivalently) will not damage blocks that are not handled by ExplodeAny (i.e. blocks that are not present in the configuration). If this property is enabled, explosions that occur underwater will damage blocks as if they were above water. This property is useful for creating underwater explosions that have the same effect as above-water explosions, without having to explicitly list all possible blocks. The explosion might be a bit weaker due to the high explosion resistance of water and lava.                                                                                                                                                                                                                                                                                                                                                            | [Default] false                                 |
-| `ReplaceOriginalExplosionWhenUnderwater`                    | This property is similar to `ReplaceOriginalExplosion`, but it only applies when the explosion takes place underwater. When `ExplosionDamageBlocksUnderwater` is enabled, a new explosion on top of the original explosion is created to enable damage to vanilla blocks that are not handled. If this property is enabled, the original explosion will be cancelled and the new explosion will override it completely. Note that this is also affected by the custom `ExplosionRadius` and `ExplosionFactor` properties.                                                                                                                                                                                                                                                                                                                                                                                                                | [Default] true                                  |
-| `ExplosionRemoveWaterloggedStateFromNearbyBlocks`           | This property is used to remove the waterlogged state from nearby blocks before the explosion. This allows to break blocks that are normally not breakable, such as waterlogged stairs, etc.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | [Default] false                                 |
-| `ExplosionRemoveWaterloggedStateFromNearbyBlocksOnSurface`  | This property depends on `ExplosionRemoveWaterloggedStateFromNearbyBlocks` and allows to further configure the behavior. If the explosion takes place on the surface, then waterlogged blocks nearby will be affected. If disabled, nearby waterlogged state won't be removed when the explosion takes place on the surface.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | [Default] true                                  |
-| `ExplosionRemoveWaterloggedStateFromNearbyBlocksUnderwater` | This property depends on `ExplosionRemoveWaterloggedStateFromNearbyBlocks` and allows to further configure the behavior. If the explosion takes place underwater, then waterlogged blocks nearby will be affected. If disabled, nearby waterlogged state won't be removed when the explosion takes place underwater (or underlava).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | [Default] true                                  |
-| `ExplosionRemoveNearbyWaterloggedBlocks`                    | This property is used to remove nearby blocks that are waterlogged before the explosion. In contrast to the above properties, this will remove the entire block instead of the waterlogged state. This allows to break blocks that are normally not breakable, such as waterlogged stairs, etc.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | [Default] false                                 |
-| `ExplosionRemoveNearbyWaterloggedBlocksOnSurface`           | This property depends on `ExplosionRemoveNearbyWaterloggedBlocks` and allows to further configure the behavior. If the explosion takes place on the surface, then waterlogged blocks nearby will be affected. If disabled, nearby waterlogged blocks won't be removed when the explosion takes place on the surface.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | [Default] true                                  |
-| `ExplosionRemoveNearbyWaterloggedBlocksUnderwater`          | This property depends on `ExplosionRemoveNearbyWaterloggedBlocks` and allows to further configure the behavior. If the explosion takes place underwater, then waterlogged blocks nearby will be affected. If disabled, nearby waterlogged blocks won't be removed when the explosion takes place underwater (or underlava).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | [Default] true                                  |
-| `ExplosionRemoveNearbyLiquids`                              | This property is used to remove nearby liquids before the explosion. This allows to break blocks that are normally not breakable because they are placed behind or under a liquid.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | [Default] false                                 |
-| `ExplosionRemoveNearbyLiquidsOnSurface`                     | This property depends on `ExplosionRemoveNearbyLiquids` and allows to further configure the behavior. If the explosion takes place on the surface, then liquids nearby will be affected. If disabled, nearby liquids won't be removed when the explosion takes place on the surface.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | [Default] true                                  |
-| `ExplosionRemoveNearbyLiquidsUnderwater`                    | This property depends on `ExplosionRemoveNearbyLiquids` and allows to further configure the behavior. If the explosion takes place underwater, then liquids nearby will be affected. If disabled, nearby liquids won't be removed when the explosion takes place underwater (or underlava).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | [Default] true                                  |
-| `PackDroppedItems`                                          | This property is used to pack the dropped items into a single entity, which will be spawned at the explosion's location. This can help reducing lag on client side when the explosion causes a lot of items to be spawned (in general, when explosion radius > 10 and many items are dropped). If set to false, then items will drop naturally (i.e. scattered over the ground).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | [Default] false                                 |
-| `Particles`                                                 | This section allows to specify the particles that will spawn when the entity explodes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | See [Particle properties](#particle-properties) |
-| `Sound`                                                     | This section allows to specify the sound to be played when the entity explodes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | See [Sound properties](#sound-properties)       |
+| Property                                                    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Values                                                        |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `ExplosionRadius`                                           | The explosion radius of the entity. It is important to note that setting this property **will not replace** the original radius of the explosion by default. Instead, if just tells ExplodeAny to ignore the original radius of the explosion and, instead, use this radius for all its computations.<br> For example, a TNT has a standard explosion radius of 4. If TNT is configured to damage obsidian blocks, ExplodeAny will scan obsidian blocks in the range of 4 blocks within the center of the explosion. However, if this property is set to 10, ExplodeAny will ignore the original radius and scan obsidian blocks to damage in a radius of 10 blocks.<br> Leaving this property unset (or setting it to 0, equivalently) tells ExplodeAny to use the original explosion radius. This property is mandatory for `CustomEntity` entities, as they are unknown entities to the plugin and the user needs to provide a radius | [Minimum]: 0.0<br>[Default] 0.0                               |
+| `ExplosionFactor`                                           | A multiplicative factor applied to the explosion radius. This property is used to magnify or reduce the explosion radius of the entity. For example, if this property is set to 2.0, the explosion radius will be doubled. If it is set to 0.5, the explosion radius will be halved.<br> Leaving this property unset (or setting it to 1.0, equivalently) tells ExplodeAny to use the original explosion radius.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | [Minimum]: 0.0<br>[Default] 1.0                               |
+| `ReplaceOriginalExplosion`                                  | As stated in `ExplosionRadius`, the original explosion radius si not overridden by default. However, if this property is enabled, the original explosion will be cancelled and, instead, a new explosion with a radius of `ExplosionRadius` (multiplied by `ExplosionFactor`) will be created in place. This allows to also magnify or reduce the explosion damage of the original explosion to blocks that ExplodeAny do not handle.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | [Default] false                                               |
+| `UnderwaterExplosionFactor`                                 | A multiplicative factor applied to the explosion radius when it takes place underwater. This property is used to magnify or reduce the explosion radius of the entity when it takes place underwater. For example, if this property is set to 2.0, the explosion radius will be doubled. If it is set to 0.5, the explosion radius will be halved.<br> Leaving this property unset (or setting it to 1.0, equivalently) tells ExplodeAny to use the original explosion radius.                                                                                                                                                                                                                                                                                                                                                                                                                                                           | [Minimum]: 0.0<br>[Default] 1.0                               |
+| `ExplosionDamageBlocksUnderwater`                           | By default, explosions that occur underwater (or underlava, equivalently) will not damage blocks that are not handled by ExplodeAny (i.e. blocks that are not present in the configuration). If this property is enabled, explosions that occur underwater will damage blocks as if they were above water. This property is useful for creating underwater explosions that have the same effect as above-water explosions, without having to explicitly list all possible blocks. The explosion might be a bit weaker due to the high explosion resistance of water and lava.                                                                                                                                                                                                                                                                                                                                                            | [Default] false                                               |
+| `ReplaceOriginalExplosionWhenUnderwater`                    | This property is similar to `ReplaceOriginalExplosion`, but it only applies when the explosion takes place underwater. When `ExplosionDamageBlocksUnderwater` is enabled, a new explosion on top of the original explosion is created to enable damage to vanilla blocks that are not handled. If this property is enabled, the original explosion will be cancelled and the new explosion will override it completely. Note that this is also affected by the custom `ExplosionRadius` and `ExplosionFactor` properties.                                                                                                                                                                                                                                                                                                                                                                                                                | [Default] true                                                |
+| `ExplosionRemoveWaterloggedStateFromNearbyBlocks`           | This property is used to remove the waterlogged state from nearby blocks before the explosion. This allows to break blocks that are normally not breakable, such as waterlogged stairs, etc.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | [Default] false                                               |
+| `ExplosionRemoveWaterloggedStateFromNearbyBlocksOnSurface`  | This property depends on `ExplosionRemoveWaterloggedStateFromNearbyBlocks` and allows to further configure the behavior. If the explosion takes place on the surface, then waterlogged blocks nearby will be affected. If disabled, nearby waterlogged state won't be removed when the explosion takes place on the surface.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | [Default] true                                                |
+| `ExplosionRemoveWaterloggedStateFromNearbyBlocksUnderwater` | This property depends on `ExplosionRemoveWaterloggedStateFromNearbyBlocks` and allows to further configure the behavior. If the explosion takes place underwater, then waterlogged blocks nearby will be affected. If disabled, nearby waterlogged state won't be removed when the explosion takes place underwater (or underlava).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | [Default] true                                                |
+| `ExplosionRemoveNearbyWaterloggedBlocks`                    | This property is used to remove nearby blocks that are waterlogged before the explosion. In contrast to the above properties, this will remove the entire block instead of the waterlogged state. This allows to break blocks that are normally not breakable, such as waterlogged stairs, etc.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | [Default] false                                               |
+| `ExplosionRemoveNearbyWaterloggedBlocksOnSurface`           | This property depends on `ExplosionRemoveNearbyWaterloggedBlocks` and allows to further configure the behavior. If the explosion takes place on the surface, then waterlogged blocks nearby will be affected. If disabled, nearby waterlogged blocks won't be removed when the explosion takes place on the surface.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | [Default] true                                                |
+| `ExplosionRemoveNearbyWaterloggedBlocksUnderwater`          | This property depends on `ExplosionRemoveNearbyWaterloggedBlocks` and allows to further configure the behavior. If the explosion takes place underwater, then waterlogged blocks nearby will be affected. If disabled, nearby waterlogged blocks won't be removed when the explosion takes place underwater (or underlava).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | [Default] true                                                |
+| `ExplosionRemoveNearbyLiquids`                              | This property is used to remove nearby liquids before the explosion. This allows to break blocks that are normally not breakable because they are placed behind or under a liquid.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | [Default] false                                               |
+| `ExplosionRemoveNearbyLiquidsOnSurface`                     | This property depends on `ExplosionRemoveNearbyLiquids` and allows to further configure the behavior. If the explosion takes place on the surface, then liquids nearby will be affected. If disabled, nearby liquids won't be removed when the explosion takes place on the surface.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | [Default] true                                                |
+| `ExplosionRemoveNearbyLiquidsUnderwater`                    | This property depends on `ExplosionRemoveNearbyLiquids` and allows to further configure the behavior. If the explosion takes place underwater, then liquids nearby will be affected. If disabled, nearby liquids won't be removed when the explosion takes place underwater (or underlava).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | [Default] true                                                |
+| `PackDroppedItems`                                          | This property is used to pack the dropped items into a single entity, which will be spawned at the explosion's location. This can help reducing lag on client side when the explosion causes a lot of items to be spawned (in general, when explosion radius > 10 and many items are dropped). If set to false, then items will drop naturally (i.e. scattered over the ground).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | [Default] false                                               |
+| `Particles`                                                 | This section allows to specify the particles that will spawn when the entity explodes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | See [Entity particle properties](#entity-particle-properties) |
+| `Sound`                                                     | This section allows to specify the sound to be played when the entity explodes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | See [Entity sound properties](#entity-sound-properties)       |
 
 Example of configuration (omitting particles and sound properties, which will be covered later):
 
 ```yaml
-<SECTION>:
-  <ENTITY/GROUP>:
+VanillaEntity:
+  TNT:
     Properties:
       ExplosionRadius: 10.0
       ExplosionFactor: 2.0
@@ -340,30 +340,13 @@ Example of configuration (omitting particles and sound properties, which will be
       PackDroppedItems: false
 ```
 
-### Particle properties
+### Entity particle properties
 
-The particle properties are used to customize the behavior of the particles that will spawn when the entity explodes. The properties are as follows:
-
-| Property   | Description                                                                                                                                                                                                                                   | Values                                               |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `Name`     | Name of the particles to be spawned.                                                                                                                                                                                                          | Valid values are listed in [Particles](#particles)   |
-| `DeltaX`   | Width of the cube that will contain the particles, centered in the explosion                                                                                                                                                                  | [Default]: 1.0<br>Must be a positive number or zero  |
-| `DeltaY`   | Height of the cube that will contain the particles, centered in the explosion                                                                                                                                                                 | [Default]: 1.0<br>Must be a positive number or zero  |
-| `DeltaZ`   | Depth of the cube that will contain the particles, centered in the explosion                                                                                                                                                                  | [Default]: 1.0<br>Must be a positive number or zero  |
-| `Amount`   | Amount of particles to be spawned. Be careful, larger values could cause FPS drops.                                                                                                                                                           | [Default]: 1000<br>Must be a positive number or zero |
-| `Speed`    | Speed of the particles to be spawned. Must be a positive value or zero.                                                                                                                                                                       | [Default]: 1.0<br>Must be a positive number or zero  |
-| `Force`    | Allows the particles to be seen up to 256 blocks away.                                                                                                                                                                                        | [Default]: false                                     |
-| `Red`      | Red component of the color of the particles. Only applicable when particle's name is `REDSTONE`. Maximum value is 255, which represents the maximum value for the color mix. Minimum is 0, which means the color is not present in the mix.   | [Default]: 0<br>Must be between 0 and 255            |
-| `Green`    | Green component of the color of the particles. Only applicable when particle's name is `REDSTONE`. Maximum value is 255, which represents the maximum value for the color mix. Minimum is 0, which means the color is not present in the mix. | [Default]: 0<br>Must be between 0 and 255            |
-| `Blue`     | Blue component of the color of the particles. Only applicable when particle's name is `REDSTONE`. Maximum value is 255, which represents the maximum value for the color mix. Minimum is 0, which means the color is not present in the mix.  | [Default]: 0<br>Must be between 0 and 255            |
-| `Size`     | Size of the particles. Only applicable when particle's name is `REDSTONE`.                                                                                                                                                                    | [Default]: 1<br>Must be a positive value.            |
-| `Material` | Some particles, like `BLOCK_CRACK`, require a Material to be specified. They will take the appearance of the material specified here.                                                                                                         | [Default]: 1<br>must be a positive number            |
-
-Example of properties:
+Particles can be spawned when an explosive entitity explodes. You can use the `Particles` property inside the [entity configuration](#entity-properties) in order to configure which particles will spawn. For instance:
 
 ```yaml
-<SECTION>:
-  <ENTITY/GROUP>:
+VanillaEntity:
+  TNT:
     Properties:
       Particles:
         Name: BLOCK_CRACK
@@ -376,44 +359,83 @@ Example of properties:
         Material: STONE
 ```
 
+You can also use the following syntax in order to specify the event that will trigger the particles:
+
 ```yaml
-<SECTION>:
-  <ENTITY/GROUP>:
+VanillaEntity:
+  TNT:
     Properties:
       Particles:
-        Name: REDSTONE
-        DeltaX: 1.0
-        DeltaY: 1.0
-        DeltaZ: 1.0
-        Amount: 100
-        Speed: 0.5
-        Force: true
-        Red: 0
-        Green: 127
-        Blue: 255
+        OnExplode:
+          Name: BLOCK_CRACK
+          DeltaX: 1.0
+          DeltaY: 1.0
+          DeltaZ: 1.0
+          Amount: 100
+          Speed: 0.5
+          Force: true
+          Material: STONE
 ```
 
-### Sound properties
+Right now, only `OnExplode` is a valid event.
 
-The sound properties are used to customize the behavior of the sound that will be played when the entity explodes. The properties are as follows:
+For a full understanding of how particles can be configured, visit the [particles](#particles) section.
 
-| Property | Description                                                             | Values                                                                                                                                                                        |
-| -------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Name`   | Name of the sound to be played.                                         | Valid values are listed in [Sounds](#sounds)                                                                                                                                  |
-| `Volume` | Volume of the sound to be played.                                       | [Default]: 1.0<br>Must be a positive value.<br>Values greater than 1.0 will not increase the loudness of the sound, but will allow the sound to be heard in a greater radius. |
-| `Pitch`  | Pitch of the sound, allows to specify the speed the sound is played at. | [Default]: 1.0<br>Must be between 0.5 and 2.0.                                                                                                                                |
+### Entity sound properties
 
-Example of properties:
+Sounds can be played when the entity explodes. You can use the `Sound` property inside the [entity configuration](#entity-properties) in order to configure which sound will be played. For instance:
 
 ```yaml
-<SECTION>:
-  <ENTITY>:
+VanillaEntity:
+  TNT:
     Properties:
       Sound:
-        Name: ENTITY_GENERIC_EXPLODE
+        Name: ENTITY_OCELOT_DEATH
         Volume: 1.0
         Pitch: 1.0
 ```
+
+You can also use the following syntax in order to specify the event that will trigger the sound:
+
+```yaml
+VanillaEntity:
+  TNT:
+    Properties:
+      Sound:
+        OnExplode:
+          Name: ENTITY_OCELOT_DEATH
+          Volume: 1.0
+          Pitch: 1.0
+```
+
+Right now, only `OnExplode` is a valid event.
+
+For a full understanding of how sounds can be configured, visit the [sounds](#sounds) section.
+
+### Entity specific properties
+
+Some entities can have specific properties that affect their behavior during an explosion. These properties can be configured in the entity's section. The following list describes which entities can have specific properties:
+
+#### VanillaEntity - TNT
+
+| Property                                        | Description                                                                                                                                                                                                                                                                                                                                                                                                                | Values                              |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `MinimumTravelDistanceToDamageBlocksUnderwater` | The minimum distance the TNT must travel after it has been primed in order to enable underwater damage. This is a workaround for vanilla TNT cannons breaking when `ExplosionDamageBlocksUnderwater` is set to true, since cannons are destroyed in the process of shooting. Setting a minimum distance here will allow propellant TNT not to break the cannon, while keeping the destruction power of the projectile TNT. | [Minimum]: 0.0<br> [Default] is 0.0 |
+| `SnapToBlockGridOnPriming`                      | If true, the TNT will snap to the block grid when it is primed. This can help prevent issues with TNT not aligning properly with the block grid.                                                                                                                                                                                                                                                                           | [Default] is false                  |
+| `DisableExplosionChaining`                      | If true, explosions caused by TNT will not prime other TNTs. This can be useful for preventing chain reactions.                                                                                                                                                                                                                                                                                                            | [Default] is false                  |
+
+For instance, the following configuration:
+
+```yaml
+VanillaEntity:
+  TNT:
+    Properties:
+      MinimumTravelDistanceToDamageBlocksUnderwater: 5.0
+      SnapToBlockGridOnPriming: true
+      DisableExplosionChaining: true
+```
+
+Sets a minimum distance of 5 blocks in order to enable underwater damage, while keeping the TNT aligned with the block grid and preventing chain reactions.
 
 ## Entity-material properties
 
@@ -427,8 +449,108 @@ The entity-material properties are used to customize how a specific material is 
 | `DistanceAttenuationFactor` | Indicates how effective damage decreases with distance. The value is a percentage, so 0.0 means that all blocks in range will take the same amount of damage, and 1.0 means that effective damage decreases linearly as distance increases.                                                                                                                                                                                                                                       | [Minimum] [default] is 0.0, which means that all blocks in range will take the same amount of damage.<br> [Maximum] is 1.0, which means that effective damage decreases linearly as distance increases.                                                                       |
 | `UnderwaterDamageFactor`    | Damage multiplicative factor applied when explosion takes place underwater. The value is a percentage, so 0.0 means no damage will be taken underwater, and 1.0 means that water doesn't affect damage.                                                                                                                                                                                                                                                                           | [Minimum] is 0.0, which means no damage will be taken underwater.<br> [Default] is 0.5, which halves the damage taken in underwater explosions.<br> A value of 1.0 means that water doesn't affect damage.<br> A value greater than 1.0 means damage underwater is magnified. |
 | `FancyUnderwaterDetection`  | Specifies when `UnderwaterDamageFactor` is applied. If set to false, all blocks will be considered to be underwater (and thus `UnderwaterDamageFactor` will be applied) if the center of the explosion happens to be underwater too. If set to true, the plugin will trace a ray from the explosion center to each block and will look for water in the path to each block individually, applying `UnderwaterDamageFactor` only to those blocks where water was found on the way. | False [default]: Look for water in the explosion center. (faster) <br> True: Trace a ray from the explosion center to each block and look for water. (fast)                                                                                                                   |
-| `Particles`                 | This section allows to specify the particles that will spawn when the entity explodes.                                                                                                                                                                                                                                                                                                                                                                                            | See [Particle properties](#particle-properties)                                                                                                                                                                                                                               |
-| `Sound`                     | This section allows to specify the sound to be played when the entity explodes.                                                                                                                                                                                                                                                                                                                                                                                                   | See [Sound properties](#sound-properties)                                                                                                                                                                                                                                     |
+| `Particles`                 | This section allows to specify the particles that will spawn when the entity explodes.                                                                                                                                                                                                                                                                                                                                                                                            | See [Entity-material particle properties](#entity-material-particle-properties)                                                                                                                                                                                               |
+| `Sound`                     | This section allows to specify the sound to be played when the entity explodes.                                                                                                                                                                                                                                                                                                                                                                                                   | See [Entity-material sound properties](#entity-material-sound-properties)                                                                                                                                                                                                     |
+
+### Entity-material particle properties
+
+This section allows to specify the particles that will spawn when the block is hit or destroyed. You can use the `Particles` property inside the [entity-material configuration](#entity-material-properties) in order to configure which particles will spawn. For instance:
+
+```yaml
+VanillaEntity:
+  TNT:
+    Materials:
+      OBSIDIAN:
+        Properties:
+          Particles:
+            Name: BLOCK_CRACK
+            DeltaX: 1.0
+            DeltaY: 1.0
+            DeltaZ: 1.0
+            Amount: 100
+            Speed: 0.5
+            Force: true
+            Material: STONE
+```
+
+You can also use the following syntax in order to specify the event that will trigger the particles:
+
+```yaml
+VanillaEntity:
+  TNT:
+    Materials:
+      OBSIDIAN:
+        Properties:
+          Particles:
+            OnHit:
+              Name: BLOCK_CRACK
+              DeltaX: 1.0
+              DeltaY: 1.0
+              DeltaZ: 1.0
+              Amount: 100
+              Speed: 0.5
+              Force: true
+              Material: STONE
+            OnBreak:
+              Name: ENTITY_OCELOT_HURT
+              DeltaX: 1.0
+              DeltaY: 1.0
+              DeltaZ: 1.0
+              Amount: 100
+```
+
+Right now, there are two available events:
+
+- `OnHit`: triggered when the block is hit by the explosive entity.
+- `OnBreak`: triggered when the block is broken by the explosive entity.
+
+By default, if no events are specified, the `OnBreak` event will be used.
+
+For a full understanding of how particles can be configured, visit the [particles](#particles) section.
+
+### Entity-material sound properties
+
+Sounds can be played when the block is hit or destroyed. You can use the `Sound` property inside the [entity-material configuration](#entity-material-properties) in order to configure which sound will be played. For instance:
+
+```yaml
+VanillaEntity:
+  TNT:
+    Materials:
+      OBSIDIAN:
+        Properties:
+          Sound:
+            Name: ENTITY_OCELOT_DEATH
+            Volume: 1.0
+            Pitch: 1.0
+```
+
+You can also use the following syntax in order to specify the event that will trigger the sound:
+
+```yaml
+VanillaEntity:
+  TNT:
+    Materials:
+      OBSIDIAN:
+        Properties:
+          Sound:
+            OnHit:
+              Name: ENTITY_OCELOT_HURT
+              Volume: 1.0
+              Pitch: 1.0
+            OnBreak:
+              Name: ENTITY_OCELOT_DEATH
+              Volume: 1.0
+              Pitch: 1.0
+```
+
+Right now, there are two available events:
+
+- `OnHit`: triggered when the block is hit by the explosive entity.
+- `OnBreak`: triggered when the block is broken by the explosive entity.
+
+By default, if no events are specified, the `OnBreak` event will be used.
+
+For a full understanding of how sounds can be configured, visit the [sounds](#sounds) section.
 
 # Material properties
 
@@ -592,8 +714,82 @@ Materials are keys used to represent the different types of blocks and items tha
 
 ## Particles
 
-Particles are keys used to represent the different types of particles that exist in the game. You can find a list of all the particles in the [official Spigot API](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Particle.html).
+The particle properties are used to customize the behavior of the particles that will spawn when something happens (for instance, when an entity explodes, or when a block is hit or broken). The properties are as follows:
+
+| Property   | Description                                                                                                                                                                                                                                   | Values                                                                                                              |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `Name`     | Name of the particles to be spawned.                                                                                                                                                                                                          | Valid values are listed in [official Spigot API](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Particle.html) |
+| `DeltaX`   | Width of the cube that will contain the particles, centered in the explosion                                                                                                                                                                  | [Default]: 1.0<br>Must be a positive number or zero                                                                 |
+| `DeltaY`   | Height of the cube that will contain the particles, centered in the explosion                                                                                                                                                                 | [Default]: 1.0<br>Must be a positive number or zero                                                                 |
+| `DeltaZ`   | Depth of the cube that will contain the particles, centered in the explosion                                                                                                                                                                  | [Default]: 1.0<br>Must be a positive number or zero                                                                 |
+| `Amount`   | Amount of particles to be spawned. Be careful, larger values could cause FPS drops.                                                                                                                                                           | [Default]: 1000<br>Must be a positive number or zero                                                                |
+| `Speed`    | Speed of the particles to be spawned. Must be a positive value or zero.                                                                                                                                                                       | [Default]: 1.0<br>Must be a positive number or zero                                                                 |
+| `Force`    | Allows the particles to be seen up to 256 blocks away.                                                                                                                                                                                        | [Default]: false                                                                                                    |
+| `Red`      | Red component of the color of the particles. Only applicable when particle's name is `REDSTONE`. Maximum value is 255, which represents the maximum value for the color mix. Minimum is 0, which means the color is not present in the mix.   | [Default]: 0<br>Must be between 0 and 255                                                                           |
+| `Green`    | Green component of the color of the particles. Only applicable when particle's name is `REDSTONE`. Maximum value is 255, which represents the maximum value for the color mix. Minimum is 0, which means the color is not present in the mix. | [Default]: 0<br>Must be between 0 and 255                                                                           |
+| `Blue`     | Blue component of the color of the particles. Only applicable when particle's name is `REDSTONE`. Maximum value is 255, which represents the maximum value for the color mix. Minimum is 0, which means the color is not present in the mix.  | [Default]: 0<br>Must be between 0 and 255                                                                           |
+| `Size`     | Size of the particles. Only applicable when particle's name is `REDSTONE`.                                                                                                                                                                    | [Default]: 1<br>Must be a positive value.                                                                           |
+| `Material` | Some particles, like `BLOCK_CRACK`, require a Material to be specified. They will take the appearance of the material specified here.                                                                                                         | [Default]: 1<br>must be a positive number                                                                           |
+
+Example of particles spawning when a TNT explodes:
+
+```yaml
+VanillaEntity:
+  TNT:
+    Properties:
+      Particles:
+        Name: BLOCK_CRACK
+        DeltaX: 1.0
+        DeltaY: 1.0
+        DeltaZ: 1.0
+        Amount: 100
+        Speed: 0.5
+        Force: true
+        Material: STONE
+```
+
+Example of particles spawning when TNT hits an obsidian block:
+
+```yaml
+VanillaEntity:
+  TNT:
+    Materials:
+      OBSIDIAN:
+        Particles:
+          Name: REDSTONE
+          DeltaX: 1.0
+          DeltaY: 1.0
+          DeltaZ: 1.0
+          Amount: 100
+          Speed: 0.5
+          Force: true
+          Red: 0
+          Green: 127
+          Blue: 255
+```
+
+You can find a list of all the particle names in the [official Spigot API](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Particle.html).
 
 ## Sounds
 
-Sounds are keys used to represent the different types of sounds that exist in the game. You can find a list of all the sounds in the [official Spigot API](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html).
+Sound properties are used to customize the behavior of the sound that will be played when something happens (for instance, when an entity explodes, or when a block is hit or broken). The properties are as follows:
+
+| Property | Description                                                             | Values                                                                                                                                                                        |
+| -------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Name`   | Name of the sound to be played.                                         | Valid values are listed in [Sounds](#sounds)                                                                                                                                  |
+| `Volume` | Volume of the sound to be played.                                       | [Default]: 1.0<br>Must be a positive value.<br>Values greater than 1.0 will not increase the loudness of the sound, but will allow the sound to be heard in a greater radius. |
+| `Pitch`  | Pitch of the sound, allows to specify the speed the sound is played at. | [Default]: 1.0<br>Must be between 0.5 and 2.0.                                                                                                                                |
+
+Example of properties:
+
+```yaml
+<SECTION>:
+  <ENTITY>:
+    Properties:
+      Sound:
+        Name: ENTITY_GENERIC_EXPLODE
+        Volume: 1.0
+        Pitch: 1.0
+```
+
+You can find a list of all the sound names in the [official Spigot API](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html).
