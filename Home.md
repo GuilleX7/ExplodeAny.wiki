@@ -8,7 +8,7 @@ Welcome to the ExplodeAny wiki! This project aims to be a reliable source of inf
 
 When ExplodeAny is run for the first time, it will generate a default configuration file (`config.yml`) in the plugin's data folder. This file contains all the available configuration options and their default values. You can edit this file to customize the plugin's behavior to your liking.
 
-Use the [tutorial](Tutorial.md) for more information on how to configure the plugin step by step. If you need a full reference, check the [configuration documentation](Configuration.md).
+Use the [tutorial](Tutorial) for more information on how to configure the plugin step by step. If you need a full reference, check the [configuration documentation](Configuration).
 
 If you need help, feel free to ask questions in the [support server](https://discord.com/invite/EsyBsjqMn6).
 
