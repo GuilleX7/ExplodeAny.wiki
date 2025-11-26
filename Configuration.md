@@ -461,16 +461,15 @@ VanillaEntity:
   TNT:
     Materials:
       OBSIDIAN:
-        Properties:
-          Particles:
-            Name: BLOCK_CRACK
-            DeltaX: 1.0
-            DeltaY: 1.0
-            DeltaZ: 1.0
-            Amount: 100
-            Speed: 0.5
-            Force: true
-            Material: STONE
+        Particles:
+          Name: BLOCK_CRACK
+          DeltaX: 1.0
+          DeltaY: 1.0
+          DeltaZ: 1.0
+          Amount: 100
+          Speed: 0.5
+          Force: true
+          Material: STONE
 ```
 
 You can also use the following syntax in order to specify the event that will trigger the particles:
@@ -480,23 +479,22 @@ VanillaEntity:
   TNT:
     Materials:
       OBSIDIAN:
-        Properties:
-          Particles:
-            OnHit:
-              Name: BLOCK_CRACK
-              DeltaX: 1.0
-              DeltaY: 1.0
-              DeltaZ: 1.0
-              Amount: 100
-              Speed: 0.5
-              Force: true
-              Material: STONE
-            OnBreak:
-              Name: ENTITY_OCELOT_HURT
-              DeltaX: 1.0
-              DeltaY: 1.0
-              DeltaZ: 1.0
-              Amount: 100
+        Particles:
+          OnHit:
+            Name: BLOCK_CRACK
+            DeltaX: 1.0
+            DeltaY: 1.0
+            DeltaZ: 1.0
+            Amount: 100
+            Speed: 0.5
+            Force: true
+            Material: STONE
+          OnBreak:
+            Name: ENTITY_OCELOT_HURT
+            DeltaX: 1.0
+            DeltaY: 1.0
+            DeltaZ: 1.0
+            Amount: 100
 ```
 
 Right now, there are two available events:
@@ -517,11 +515,10 @@ VanillaEntity:
   TNT:
     Materials:
       OBSIDIAN:
-        Properties:
-          Sound:
-            Name: ENTITY_OCELOT_DEATH
-            Volume: 1.0
-            Pitch: 1.0
+        Sound:
+          Name: ENTITY_OCELOT_DEATH
+          Volume: 1.0
+          Pitch: 1.0
 ```
 
 You can also use the following syntax in order to specify the event that will trigger the sound:
@@ -531,16 +528,15 @@ VanillaEntity:
   TNT:
     Materials:
       OBSIDIAN:
-        Properties:
-          Sound:
-            OnHit:
-              Name: ENTITY_OCELOT_HURT
-              Volume: 1.0
-              Pitch: 1.0
-            OnBreak:
-              Name: ENTITY_OCELOT_DEATH
-              Volume: 1.0
-              Pitch: 1.0
+        Sound:
+          OnHit:
+            Name: ENTITY_OCELOT_HURT
+            Volume: 1.0
+            Pitch: 1.0
+          OnBreak:
+            Name: ENTITY_OCELOT_DEATH
+            Volume: 1.0
+            Pitch: 1.0
 ```
 
 Right now, there are two available events:
