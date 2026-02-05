@@ -50,16 +50,11 @@ Materials:
 
 But what if we wanted not only obsidian to be affected by this configuration, but also crying obsidian?
 
-- We define a group (`MyDearBlocks`) that uses a wildcard (`*OBSIDIAN`) to match everything that ends with `OBSIDIAN`, like `CRYING_OBSIDIAN`
-- We replace OBSIDIAN with the name of the group, `MyDearBlocks`, in the materials section and in the entity-materials section.
+- We replace OBSIDIAN with a wildcard enclosed with double quotes like "*OBSIDIAN", which will match all blocks that end with the word OBSIDIAN
 
 ```yaml
-Groups:
-  MyDearBlocks:
-    - *OBSIDIAN
-
 Materials:
-  MyDearBlocks: # <-- We replace OBSIDIAN with the name of the group
+  "*OBSIDIAN": # <-- We replace OBSIDIAN with the wildcard, note it must be enclosed with double quotes
     TimeToFullRegeneration: 2m
     DelayBeforeStartRegenerating: 15s
 
@@ -69,9 +64,38 @@ VanillaEntity:
       ExplosionDamageBlocksUnderwater: true
       ExplosionRemoveWaterloggedStateFromNearbyBlocks: true
     Materials:
-      MyDearBlocks: # <-- We replace OBSIDIAN with the name of the group
+      "*OBSIDIAN": # <-- We replace OBSIDIAN with the wildcard, note it must be enclosed with double quotes
         Damage: 50.0
         UnderwaterDamageFactor: 0.5
         DistanceAttenuationFactor: 1.0
         DropChance: 100.0
 ```
+
+Now, we also want to include BEDROCK as one of the affected blocks.
+
+```yaml
+Groups:
+  MyGroup: # <-- We define a group with two items inside, one of which is a wildcard that will "expand" to more items
+    - "*OBSIDIAN"
+    - BEDROCK
+
+Materials:
+  MyGroup: # <-- We replace OBSIDIAN with the name of the group, MyGroup. Note that we don't need double quotes anymore, since there's no wildcard
+    TimeToFullRegeneration: 2m
+    DelayBeforeStartRegenerating: 15s
+
+VanillaEntity:
+  TNT:
+    Properties:
+      ExplosionDamageBlocksUnderwater: false
+      ExplosionRemoveWaterloggedStateFromNearbyBlocks: false
+    Materials:
+      MyGroup: # <-- We replace OBSIDIAN with the name of the group, MyGroup. Note that we don't need double quotes anymore, since there's no wildcard
+        Damage: 50.0
+        UnderwaterDamageFactor: 0.5
+        DistanceAttenuationFactor: 1.0
+        DropChance: 100.0
+```
+
+- We define a group with an arbitrary name (in this case, `MyGroup`) that contains two items, a wildcard, `*OBSIDIAN`, and BEDROCK. The group will match any of the elements in it, including the wildcards.
+- We replace the wildcard `*OBSIDIAN` with the name of the group, `MyGroup`, both in the materials section and in the entity-materials section.
